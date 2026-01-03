@@ -7,15 +7,13 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="JellyfinDiscordNotifier"
-    Width="700"
-    Height="420">
+    Title="JellyfinDiscordNotifier">
 
     <Window.SystemBackdrop>
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid Padding="16" RowSpacing="8" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*">
+    <Grid Padding="16" RowSpacing="8" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*">
         <!-- Labels column (0), Inputs column (1), optional helper column (2) -->
 
         <TextBlock Grid.Row="0" Grid.Column="0" Text="Jellyfin Server URL:" VerticalAlignment="Center" />
@@ -33,18 +31,28 @@
         <TextBlock Grid.Row="4" Grid.Column="0" Text="Poll interval (sec):" VerticalAlignment="Center" />
         <TextBox x:Name="PollIntervalTextBox" Grid.Row="4" Grid.Column="1" Width="80" Margin="8,0,0,0" Text="30" />
 
+        <ToggleSwitch x:Name="LogToFileToggle" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Header="Save Logs to File" Toggled="LogToFileToggle_Toggled" Margin="0,8,0,0" />
+
         <!-- Buttons -->
-        <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="8,8,0,0">
+        <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="8,8,0,0">
             <Button x:Name="SaveButton" Content="Save" Width="90" Click="SaveButton_Click" />
             <Button x:Name="TestButton" Content="Test" Width="90" Click="TestButton_Click" />
+            <Button x:Name="RefreshButton" Content="Refresh Now" Width="90" Click="RefreshButton_Click" />
             <Button x:Name="StartButton" Content="Start" Width="90" Click="StartButton_Click" />
             <Button x:Name="StopButton" Content="Stop" Width="90" Click="StopButton_Click" IsEnabled="False" />
         </StackPanel>
 
         <!-- Log / status -->
-        <TextBlock Grid.Row="6" Grid.Column="0" Text="Status:" VerticalAlignment="Center" />
-        <TextBlock x:Name="StatusTextBlock" Grid.Row="6" Grid.Column="1" Text="Idle" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="Gray" />
+        <TextBlock Grid.Row="7" Grid.Column="0" Text="Status:" VerticalAlignment="Center" />
+        <TextBlock x:Name="StatusTextBlock" Grid.Row="7" Grid.Column="1" Text="Idle" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="Gray" />
 
-        <ListBox x:Name="LogListBox" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,12,0,0" />
+        <StackPanel Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Vertical" Spacing="8" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Log Directory:" VerticalAlignment="Center" />
+                <TextBlock x:Name="LogDirectoryTextBlock" Text="Log directory will appear here" VerticalAlignment="Center" FontSize="12" />
+                <Button x:Name="ChooseLogDirectoryButton" Content="Choose..." Width="90" Click="ChooseLogDirectoryButton_Click" />
+            </StackPanel>
+            <ListBox x:Name="LogListBox" />
+        </StackPanel>
     </Grid>
 </Window>
