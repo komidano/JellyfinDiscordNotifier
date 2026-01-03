@@ -828,8 +828,8 @@ namespace JellyfinDiscordNotifier
                                             try
                                             {
                                                 await DiscordNotifier.NotifyAsync(
-                                                    "New Jellyfin Library Item",
-                                                    $"Added: {item.Name}").ConfigureAwait(false);
+                                                    "",
+                                                    $"New Addition: {item.Name}").ConfigureAwait(false);
                                                 Log("Discord notification sent successfully");
                                             }
                                             catch (Exception ex)

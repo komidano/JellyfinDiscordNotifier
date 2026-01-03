@@ -9,10 +9,6 @@
     mc:Ignorable="d"
     Title="JellyfinDiscordNotifier">
 
-    <Window.SystemBackdrop>
-        <MicaBackdrop />
-    </Window.SystemBackdrop>
-
     <Grid Padding="16" RowSpacing="8" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*">
         <!-- Labels column (0), Inputs column (1), optional helper column (2) -->
 
