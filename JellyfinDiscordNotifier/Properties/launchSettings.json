@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "JellyfinDiscordNotifier (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "JellyfinDiscordNotifier (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
